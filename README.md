@@ -43,10 +43,52 @@ Each of John Kim's 50 tips was evaluated against a decision framework:
 
 ```
 .claude/
-  skills/           <- 10 custom skills
+  skills/           <- 10 custom skills + 18 community symlinks (28 total)
   sessions/         <- Session save/load storage
   plans/            <- Feature plan storage
+.agents/
+  skills/           <- 18 community skills (canonical source, installed by skills.sh)
+.cursor/, .cline/, .windsurf/, ...
+                    <- 18 community symlinks each (created by skills.sh for other tools)
 docs/
   tip-to-skill-mapping.md  <- Full 50-tip classification
 CLAUDE.md           <- Project conventions
+```
+
+## How Skills Are Organized (Why the Counts Differ)
+
+Running `npx skills add` installs community skills into `.agents/skills/` (18 skills from `anthropics/skills` + `vercel-labs/skills`). The installer then creates **symlinks** from every supported AI tool's skill directory back to `.agents/skills/`:
+
+```
+.agents/skills/frontend-design/          <- real files (canonical source)
+.cursor/skills/frontend-design/          <- symlink -> .agents/skills/frontend-design/
+.cline/skills/frontend-design/           <- symlink -> .agents/skills/frontend-design/
+.claude/skills/frontend-design/          <- symlink -> .agents/skills/frontend-design/
+... (same for ~27 other tool directories)
+```
+
+This means every tool directory gets the same 18 community skills via symlinks.
+
+`.claude/skills/` has **28** entries because it contains both:
+- **18 community skill symlinks** (pointing to `.agents/skills/`)
+- **10 custom skill directories** (the ones we built, stored as real files)
+
+`.cursor/` and all other tool directories have only **18** entries because they only contain the community symlinks — our custom skills are Claude Code-specific and were created directly in `.claude/skills/`.
+
+| Directory | Count | Contents |
+|-----------|-------|----------|
+| `.agents/skills/` | 18 | Community skills (real files, canonical source) |
+| `.claude/skills/` | 28 | 18 community symlinks + 10 custom skills |
+| `.cursor/skills/` | 18 | 18 community symlinks |
+| `.cline/skills/` | 18 | 18 community symlinks |
+| All other tool dirs | 18 | 18 community symlinks |
+
+To install only the 10 custom skills into another project, copy the real directories (not the symlinks):
+
+```bash
+for skill in claude-md-doctor setup-validation plan-feature session-save \
+  session-load create-skill-from-workflow spawn-investigator setup-hooks \
+  setup-mcp explore-plugins; do
+  cp -r .claude/skills/$skill /path/to/your/project/.claude/skills/
+done
 ```
