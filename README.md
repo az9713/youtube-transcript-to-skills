@@ -21,15 +21,15 @@ Not every tip should be a skill. Of the 50 tips, 19 were converted into 10 domai
 | **setup-mcp** | `/setup-mcp <service>` | Find & install MCP servers |
 | **explore-plugins** | `/explore-plugins` | Discover & install plugins |
 
-### Meta-Skill (automates the extraction process itself)
+### Meta-Skill: AI Workflow Transcript -> Skills
 
 | Skill | Command | What it does |
 |-------|---------|-------------|
-| **youtube-transcript-to-skill** | `/youtube-transcript-to-skill <path>` | Convert AI workflow transcripts into skills |
+| **youtube-transcript-to-skill** | `/youtube-transcript-to-skill <path>` | Extract skills from AI workflow transcripts |
 
-The meta-skill encodes the full process used to create the 10 domain skills above. Give it a `.txt`, `.md`, or `.pdf` transcript from a YouTube video (or article) about Claude Code or AI-assisted development workflows, and it extracts tips, evaluates each against a structured selection framework (G1-G4 gates, V1-V4 values, E1-E6 exclusions), groups qualifying tips into skills, and generates SKILL.md files — with full transparency at every step. See [The Meta-Skill Story](#the-meta-skill-story) below.
+> **AI workflows only.** This meta-skill is purpose-built for transcripts and articles about **AI-assisted development**: Claude Code, Cursor, Copilot, Windsurf, agentic coding patterns, and similar tools. It is **not** a general-purpose transcript processor — content about cooking, woodworking, fitness, etc. will produce zero skills (and the skill will explain why). The selection criteria (G1-G4 gates, V1-V4 values, E1-E6 exclusions) are calibrated specifically for evaluating whether a developer workflow tip should become a Claude Code skill.
 
-> **Scope**: The meta-skill is designed for transcripts about **AI coding tools and developer workflows** (Claude Code, Cursor, Copilot, Windsurf, etc.). It is not a general-purpose transcript-to-skill converter — feeding it a cooking tutorial or woodworking guide will produce zero skills (and it will tell you why).
+The meta-skill encodes the full process used to create the 10 domain skills above. Give it a `.txt`, `.md`, or `.pdf` transcript from a YouTube video (or article) about AI coding workflows, and it extracts tips, evaluates each against the selection framework, groups qualifying tips into skills, and generates SKILL.md files — with full transparency at every step. See [The Meta-Skill Story](#the-meta-skill-story) below.
 
 ## Installation
 
