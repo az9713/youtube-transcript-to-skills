@@ -21,7 +21,7 @@ If the automated skill produces results consistent with multi-hour manual analys
 
 ### Step 1: Load and Validate Transcript
 
-**Input**: `docs/README_transcript.txt`
+**Input**: YouTube transcript (plain text, `.txt`)
 **File type**: `.txt` (supported)
 **Result**: Loaded transcript: ~6,200 words, clearly about Claude Code tips and workflows from 6 months of daily use by a Staff Software Engineer at Meta.
 

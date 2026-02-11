@@ -1,6 +1,6 @@
 # Transcript Analysis: 50 Claude Code Tips from 6 Months of Daily Use
 
-**Source**: `docs/README_transcript.txt`
+**Source**: YouTube transcript (plain text)
 **Author**: John Kim (Staff Software Engineer, Meta)
 **Topic**: Claude Code tips and workflows from 6 months of daily use
 **Tips extracted**: 50
