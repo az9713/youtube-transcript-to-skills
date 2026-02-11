@@ -24,6 +24,9 @@ A curated set of Claude Code skills distilled from John Kim's "50 Claude Code Ti
     setup-hooks/SKILL.md         — Configure Claude Code hooks
     setup-mcp/SKILL.md           — Find & install MCP servers
     explore-plugins/SKILL.md     — Discover & install plugins
+    youtube-transcript-to-skill/ — Meta-skill: convert AI workflow transcripts to skills
+      SKILL.md                   — The 8-step extraction procedure
+      selection-criteria.md      — G/V/E evaluation framework reference
   sessions/                      — Saved session files
   plans/                         — Feature plans
 ```

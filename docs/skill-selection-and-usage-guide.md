@@ -527,6 +527,63 @@ The skill detects your Python + FastAPI + PostgreSQL stack. It recommends projec
 
 ---
 
+### Skill 11: `youtube-transcript-to-skill` (Meta-Skill)
+
+**Source**: Not from Kim's tips — this skill was created to automate the process that produced skills 1-10.
+
+**Why It Exists**:
+
+Creating the 10 domain skills from Kim's 50-tip video was a multi-hour manual process: reading the transcript, extracting tips, evaluating each against the G1-G4 / V1-V4 / E1-E6 framework, categorizing non-skill tips by reason, grouping related tips into skills, writing SKILL.md files, and documenting every decision. The meta-skill automates all of it so any YouTube transcript about Claude Code (or AI coding tools) can be processed into skills with full transparency.
+
+**Scope**: This skill is designed for transcripts about **AI coding tools and developer workflows** — Claude Code, Cursor, Copilot, Windsurf, agentic coding patterns, etc. It is not a general-purpose transcript processor. Feeding it a cooking tutorial will produce zero skills (and the skill will explain why at Step 1).
+
+**Why It Passes the Gates**:
+- G1 (Automatable): Claude can read transcripts, extract tips, evaluate criteria, generate SKILL.md files, and write analysis reports
+- G2 (Recurring): Every new AI workflow video or article is a potential input. The Claude Code ecosystem produces new content weekly
+- G3 (Not built-in): No existing command processes transcripts into skills
+- G4 (Best mechanism): An on-demand, user-invoked pipeline that produces artifacts (SKILL.md files + analysis reports)
+
+**Value Delivered**:
+- V1 (Multi-step): 8-step pipeline — load/validate, extract tips, load criteria, evaluate, classify, group, generate, write — with user checkpoints between stages
+- V2 (Domain knowledge): Carries the full selection framework (gates, values, exclusions) and skill-writing conventions that took significant effort to develop
+- V3 (Error reduction): Systematic evaluation makes it impossible to silently skip or misclassify a tip. The dogfood test proved this by catching 2 tips the manual analysis missed
+- V4 (Time savings): Reduces a multi-hour manual process to a single invocation
+
+**Supporting File**: The skill loads `.claude/skills/youtube-transcript-to-skill/selection-criteria.md` at Step 3 — a reference document containing the full G/V/E framework. This keeps the SKILL.md focused on procedure while the criteria live in their own file.
+
+**Real-World Usage Examples**:
+
+**Example 1: Processing a new Claude Code tips video**
+A new YouTube video drops with 30 tips about Claude Code workflows. You grab the transcript.
+
+```
+You: /youtube-transcript-to-skill docs/new-video-transcript.txt
+```
+
+The skill loads the transcript, extracts 30 tips, evaluates each against the selection criteria (showing verdicts as it goes), classifies them into categories, proposes skill groupings, generates SKILL.md files for qualifying tips, and writes an analysis report. You see every decision and can intervene at each checkpoint.
+
+**Example 2: Processing a blog post about AI-assisted development**
+Someone writes a detailed article about their Cursor-to-Claude-Code migration with practical techniques.
+
+```
+You: /youtube-transcript-to-skill docs/migration-article.md
+```
+
+The skill detects it's about AI coding workflows, extracts the actionable techniques, evaluates them. Some tips are Cursor-specific (fail G1 for Claude Code automation), some are universal workflow patterns (pass all gates). The analysis report explains exactly which tips transferred and which didn't.
+
+**Example 3: Testing with unrelated content**
+You accidentally point it at a cooking transcript.
+
+```
+You: /youtube-transcript-to-skill docs/pasta-recipe.txt
+```
+
+At Step 1, the skill detects the topic mismatch: "This transcript appears to be about Italian cooking techniques, not about Claude Code or AI-assisted development workflows. No skills can be extracted. Would you like me to proceed anyway?" If you proceed, it extracts zero skill-worthy tips and writes an analysis report explaining why.
+
+**Dogfood Test**: The meta-skill was validated by running it against the original Kim transcript. It reproduced all 10 skills and discovered 2 unclassified tips that the manual analysis missed. The full test run is documented at [docs/meta-skill-dogfood-test.md](meta-skill-dogfood-test.md).
+
+---
+
 ## Part 3: Quick Reference
 
 ### When to Use Each Skill
@@ -543,6 +600,7 @@ The skill detects your Python + FastAPI + PostgreSQL stack. It recommends projec
 | "Set up auto-formatting / safety guards" | `/setup-hooks` |
 | "I need Claude to talk to [service]" | `/setup-mcp service` |
 | "What plugins would help this project?" | `/explore-plugins` |
+| "I watched an AI workflow video — extract skills from it" | `/youtube-transcript-to-skill path` |
 
 ### What's NOT a Skill (And Where to Look Instead)
 

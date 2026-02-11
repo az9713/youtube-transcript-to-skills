@@ -49,6 +49,7 @@ How John Kim's 50 Claude Code tips map to skills and other mechanisms.
 | 16 | /resume recovers sessions |
 | 17 | /mcp shows MCP status |
 | 18 | /help shows all commands |
+| 45 | /chrome connects browser |
 
 ### One-time Setup (not recurring)
 | Tip # | Name |
@@ -71,6 +72,7 @@ How John Kim's 50 Claude Code tips map to skills and other mechanisms.
 | 32 | Read thinking blocks |
 | 40 | Avoid instruction overload |
 | 41 | Run multiple instances |
+| 46 | Powerful for debugging |
 
 ### Better as CLAUDE.md Rules
 | Tip # | Name |
@@ -85,3 +87,5 @@ How John Kim's 50 Claude Code tips map to skills and other mechanisms.
 | 49 | Block dangerous commands |
 
 Note: Tips 48 and 49 appear in both the "Better as Hooks" category AND the `setup-hooks` skill. The skill helps you SET UP the hooks; the hooks themselves are the actual mechanism.
+
+Note: Tips 45 and 46 were originally unclassified in this mapping. They were discovered as gaps when the `youtube-transcript-to-skill` meta-skill was run against this transcript as a dogfood test. See [docs/meta-skill-dogfood-test.md](meta-skill-dogfood-test.md) for the full test run.
